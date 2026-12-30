@@ -1,0 +1,28 @@
+﻿
+using System;
+
+namespace CurrencyConverter
+{
+    public class CurrencyConverterService
+    {
+        public decimal Convert(
+            decimal amount,
+            decimal sourceRate,
+            decimal targetRate)
+        {
+            if (amount < 0)
+            {
+                throw new ArgumentException(
+                    "المبلغ يجب ألا يكون سالباً.");
+            }
+
+            if (sourceRate <= 0 || targetRate <= 0)
+            {
+                throw new ArgumentException(
+                    "أسعار العملات غير صحيحة.");
+            }
+
+            return amount * (targetRate / sourceRate);
+        }
+    }
+}
